@@ -310,19 +310,9 @@ section[id]{scroll-margin-top:calc(var(--navh,58px) + 14px)}
 .info-row a{color:var(--flour);text-decoration:underline;text-underline-offset:3px}
 .info-row .maps-link{display:inline-block;margin-top:8px;font-weight:600}
 
-/* rate us */
+/* rate us on Google (shown only when CONFIG.googleReview is set) */
 .rate-row{border-bottom:none;padding-bottom:0}
-.stars{display:flex;gap:4px;margin:4px 0 12px}
-.stars button{background:none;border:none;font-size:2.1rem;line-height:1;padding:4px 5px;color:rgba(251,243,226,.32);cursor:pointer;transition:transform .12s,color .12s}
-.stars button.lit{color:var(--bun)}
-.stars button:hover{transform:scale(1.18)}
-.rate-row input{
-  width:100%;border:2px solid rgba(251,243,226,.35);border-radius:12px;background:transparent;
-  color:var(--flour);font-family:var(--font-body);font-size:1rem;padding:11px 13px;margin-bottom:12px;
-}
-.rate-row input::placeholder{color:rgba(251,243,226,.5)}
-.rate-row input:focus{border-color:var(--bun);outline:none}
-.rate-send{font-size:.95rem;padding:11px 20px}
+.rate-row .btn{text-decoration:none;font-size:.95rem;padding:11px 20px;margin-top:6px}
 @media (max-width:900px){.contact-card{grid-template-columns:1fr;padding:40px 26px;gap:36px}}
 
 /* ---------- footer ---------- */
@@ -555,16 +545,8 @@ body.has-order{padding-bottom:96px}
         <div class="info-row"><b>Find us</b><span data-cfg="address">Main road, Your Town — Lebanon</span><br>
           <a class="maps-link" href="#" data-maps>📍 Open in Google Maps</a></div>
         <div class="info-row"><b>Follow along</b><a href="#" data-cfg-href="instagram" target="_blank" rel="noopener">@eatnrun on Instagram</a></div>
-        <div class="info-row rate-row"><b>Rate us</b>
-          <div class="stars" id="stars" aria-label="Rate us from 1 to 5 stars">
-            <button type="button" data-star="1" aria-label="1 star">★</button>
-            <button type="button" data-star="2" aria-label="2 stars">★</button>
-            <button type="button" data-star="3" aria-label="3 stars">★</button>
-            <button type="button" data-star="4" aria-label="4 stars">★</button>
-            <button type="button" data-star="5" aria-label="5 stars">★</button>
-          </div>
-          <input id="rateComment" type="text" maxlength="200" placeholder="Tell us what you loved — or what we should fix">
-          <button class="btn wa rate-send" id="rateSend">Send review on WhatsApp</button>
+        <div class="info-row rate-row" id="rateRow" hidden><b>Rate us</b>
+          <a class="btn" href="#" data-greview target="_blank" rel="noopener">⭐ Rate us on Google</a>
         </div>
       </div>
     </div>
@@ -625,6 +607,7 @@ const CONFIG = {
   hours: "Daily · 11 AM – 11 PM",
   address: "Main road, Your Town — Lebanon",
   maps: "",                             // paste your Google Maps share link here once the shop is pinned — until then the button searches the address
+  googleReview: "",                     // once you have a Google Business Profile: https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID — the "Rate us" button stays hidden until this is filled
   instagram: "https://instagram.com/eatnrun"
 };
 
@@ -897,20 +880,12 @@ $("#comboAdd").addEventListener("click", () => {
   toast("Combo added ✔ — check your order below");
 });
 
-/* ================= rate us ================= */
-let rating = 0;
-const starBtns = $$("#stars button");
-starBtns.forEach(b => b.addEventListener("click", () => {
-  rating = +b.dataset.star;
-  starBtns.forEach(x => x.classList.toggle("lit", +x.dataset.star <= rating));
-}));
-$("#rateSend").addEventListener("click", () => {
-  if(!rating){ toast("Tap the stars first ⭐"); return; }
-  const c = $("#rateComment").value.trim();
-  const msg = "Hi Eat n Run! My rating: " + "★".repeat(rating) + "☆".repeat(5-rating) +
-              " (" + rating + "/5)" + (c ? "\n\n“" + c + "”" : "");
-  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
-});
+/* ================= rate us on Google ================= */
+/* Appears automatically once CONFIG.googleReview has a link — hidden until then. */
+if(CONFIG.googleReview){
+  $("#rateRow").hidden = false;
+  $$("[data-greview]").forEach(el => el.href = CONFIG.googleReview);
+}
 
 /* keep sticky category tabs exactly below the header */
 const setNavH = () => document.documentElement.style.setProperty("--navh", document.querySelector("header.nav").offsetHeight + "px");
