@@ -381,7 +381,7 @@ body.has-order{padding-bottom:96px}
 .drawer-foot{border-top:var(--line);padding:18px 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;background:var(--paper)}
 .drawer-foot textarea{
   width:100%;border:2px solid var(--char);border-radius:12px;background:var(--flour);
-  font-family:var(--font-body);font-size:1rem;padding:10px 12px;resize:vertical;min-height:64px;
+  font-family:var(--font-body);font-size:.93rem;padding:10px 12px;resize:vertical;min-height:64px;
 }
 .totals{display:flex;justify-content:space-between;font-family:var(--font-display);font-weight:800;font-size:1.15rem}
 .totals small{display:block;font-family:var(--font-body);font-weight:600;font-size:.85rem;color:#6b563f}
@@ -601,7 +601,6 @@ body.has-order{padding-bottom:96px}
   </div>
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot">
-    <div class="call-line">🛵 <span data-cfg="deliveryNote">Pickup &amp; delivery — delivery fee depends on your area, we confirm it on WhatsApp.</span></div>
     <textarea id="orderNote" placeholder="Your name + delivery address (or write 'pickup'). Add-ons and extra sauce go here too."></textarea>
     <div class="totals"><span>Total</span><span style="text-align:right" id="totals">$0</span></div>
     <button class="btn wa send-wa" id="sendWA">
@@ -626,7 +625,6 @@ const CONFIG = {
   hours: "Daily · 11 AM – 11 PM",
   address: "Main road, Your Town — Lebanon",
   maps: "",                             // paste your Google Maps share link here once the shop is pinned — until then the button searches the address
-  deliveryNote: "Pickup & delivery — delivery fee depends on your area, we confirm it on WhatsApp.",
   instagram: "https://instagram.com/eatnrun"
 };
 
